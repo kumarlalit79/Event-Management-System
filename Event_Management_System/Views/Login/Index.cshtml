@@ -1,0 +1,134 @@
+﻿@model Event_Management_System.Models.Student_tbl
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 80px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .auth-header h2 {
+                color: #3F6AD8;
+                font-weight: 700;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group label {
+                font-weight: 600;
+                margin-bottom: 5px;
+                display: block;
+                color: #333;
+            }
+
+            .form-group select,
+            .form-group input {
+                width: 100% !important;
+                padding: 12px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                box-sizing: border-box;
+            }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: #3F6AD8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .btn-primary:hover {
+                background: #3457b2;
+            }
+
+        .register-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+            .register-links a {
+                flex: 1;
+                margin: 0 5px;
+                text-align: center;
+                padding: 10px;
+                border-radius: 6px;
+                background: #e9ecef;
+                text-decoration: none;
+                color: #3F6AD8;
+                font-weight: 600;
+                transition: background 0.3s;
+            }
+
+                .register-links a:hover {
+                    background: #d6d8db;
+                }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Login</h2>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        @*@Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" }, labelText: "Select Type")*@
+                        @Html.DropDownList("Name", (SelectList)ViewBag.catMsg, "Select Type", htmlAttributes: new { @class = "form-control", @id = "ddlcategory" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-12">
+                        @Html.EditorFor(model => model.Mobile, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter your mobile number" } })
+                    </div>
+                </div>
+
+                <!-- Minimized gap between the text box and login button -->
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <input type="submit" value="Login" id="Loginbtn" class="btn btn-primary btn-block" />
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="register-links">
+            @Html.ActionLink("Register as Student", "Add", "Student", new { area = "" }, new { @class = "btn-link" })
+            @Html.ActionLink("Register as Admin", "Create", "User", new { area = "" }, new { @class = "btn-link" })
+        </div>
+    </div>
+    
+</body>
+</html>
